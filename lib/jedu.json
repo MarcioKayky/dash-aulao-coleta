@@ -1,15 +1,15 @@
 {
- "lido_em": "30/11/2026, ~10h (horário de Brasília)",
+ "lido_em": "30/11/2026, ~15h (horário de Brasília)",
  "fonte": "Jedu admin, polo Cursau Backoffice, Gestão de vendas (valor de cada pedido). Editar à mão ao reler a Jedu; só status Pago entra na conversão e no faturamento.",
  "vendas": [
   {
    "produto": "Categoria 2 — Apenas certificado (8h)",
    "tipo": "Categoria",
-   "pagos": 17,
-   "processando": 5,
+   "pagos": 24,
+   "processando": 10,
    "cancelados": 1,
-   "fat_pago": 423.3,
-   "fat_processando": 154.4
+   "fat_pago": 597.6,
+   "fat_processando": 298.7
   },
   {
    "produto": "Categoria 3 — Certificado + 1 minicurso",
@@ -23,19 +23,19 @@
   {
    "produto": "Categoria 4 — Certificado + 2 minicursos + gravação 1 ano",
    "tipo": "Categoria",
-   "pagos": 8,
+   "pagos": 13,
    "processando": 1,
    "cancelados": null,
-   "fat_pago": 458.9,
+   "fat_pago": 708.4,
    "fat_processando": 49.9
   },
   {
    "produto": "Order bump — Combo Idosos + RN",
    "tipo": "Order bump",
-   "pagos": 4,
+   "pagos": 3,
    "processando": null,
    "cancelados": null,
-   "fat_pago": 99.6,
+   "fat_pago": 74.7,
    "fat_processando": null
   },
   {
