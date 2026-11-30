@@ -1,0 +1,14 @@
+{
+  "lido_em": "30/11/2026, manhã (~09h, horário de Brasília)",
+  "fonte": "Jedu admin, polo Cursau Backoffice. Editar à mão ao reler a Jedu; só status Pago entra na conversão.",
+  "vendas": [
+    {"produto": "Categoria 2 — Apenas certificado (8h)", "tipo": "Categoria", "pagos": 17, "processando": 5, "cancelados": 1},
+    {"produto": "Categoria 3 — Certificado + 1 minicurso", "tipo": "Categoria", "pagos": 0, "processando": 0, "cancelados": 0},
+    {"produto": "Categoria 4 — Certificado + 2 minicursos + gravação 1 ano", "tipo": "Categoria", "pagos": 8, "processando": 1, "cancelados": null},
+    {"produto": "Order bump — Combo Idosos + RN", "tipo": "Order bump", "pagos": 3, "processando": null, "cancelados": null},
+    {"produto": "Order bump — Combo Completo", "tipo": "Order bump", "pagos": 1, "processando": null, "cancelados": null},
+    {"produto": "Order bump — Combo de Resumos", "tipo": "Order bump", "pagos": 3, "processando": null, "cancelados": null},
+    {"produto": "Order bump — Acesso à gravação", "tipo": "Order bump", "pagos": 1, "processando": null, "cancelados": null},
+    {"produto": "Order bump — Combo de Minicursos", "tipo": "Order bump", "pagos": 0, "processando": 1, "cancelados": null}
+  ]
+}
