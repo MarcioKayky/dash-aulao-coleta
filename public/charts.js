@@ -45,7 +45,8 @@
   function empty(box, msg) { box.replaceChildren(h('p', { class: 'ac-note' }, msg || 'Sem dados.')); }
 
   // Barras horizontais: rows [{lab, val}]
-  function hbar(box, rows, lab, val, aria, color) {
+  function hbar(box, rows, lab, val, aria, color, fmt) {
+    fmt = fmt || nf;
     box.replaceChildren();
     if (!rows.length) return empty(box);
     var w = width(box), rh = 28;
@@ -63,9 +64,9 @@
       var b = se('rect', { x: lw, y: 5, height: rh - 10, rx: 4, width: bw });
       b.style.fill = color || ACC;
       g.append(bg, txt(lw - 8, rh / 2 + 4, name.length > max ? name.slice(0, max - 1) + '…' : name, { anchor: 'end', fill: 'var(--cds-text-secondary)' }), b,
-        txt(lw + bw + 6, rh / 2 + 4, nf.format(r[val]), { weight: 500 }));
+        txt(lw + bw + 6, rh / 2 + 4, fmt.format(r[val]), { weight: 500 }));
       svg.appendChild(g);
-      g._tip = name + ': ' + nf.format(r[val]);
+      g._tip = name + ': ' + fmt.format(r[val]);
     });
     box.appendChild(svg);
     on = tooltip(box);

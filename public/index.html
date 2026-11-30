@@ -28,6 +28,10 @@
     <div class="ac-chart" id="g-vendas"></div>
   </section>
 
+  <section class="ac-card"><h2>Faturamento por produto</h2>
+    <div class="ac-chart" id="g-fat"></div>
+  </section>
+
   <section class="ac-card"><h2>Inscritos por estado</h2>
     <div class="ac-grid2" style="margin-top:0"><div class="ac-chart" id="g-tiles"></div><div class="ac-chart" id="g-top"></div></div>
   </section>
@@ -48,19 +52,21 @@
 <script>
 const nf=AC.nf;
 const pf=new Intl.NumberFormat('pt-BR',{style:'percent',minimumFractionDigits:2,maximumFractionDigits:2});
+const brl=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
 const pf1=new Intl.NumberFormat('pt-BR',{style:'percent',minimumFractionDigits:1,maximumFractionDigits:1});
 const $=(id)=>document.getElementById(id);
 function card(k,v,n){const c=document.createElement('div');c.className='ac-card ac-kpi';
   [['span','ac-k',k],['b','ac-v',v],['span','ac-n',n]].forEach(([t,cl,x])=>{const e=document.createElement(t);e.className=cl;e.textContent=x;c.appendChild(e);});return c;}
 function render(d){
   $('erro').textContent='';
-  const cards=[card('Inscritos',nf.format(d.inscritos),'na lista completa'),card('Pedidos pagos',nf.format(d.pagos),'Categorias 2, 3 e 4'),card('Conversão',pf.format(d.conversao),'pagos ÷ inscritos'),card('Base sem problema',pf1.format(d.sem_problema_pct),'pronta para disparo')];
+  const cards=[card('Inscritos',nf.format(d.inscritos),'na lista completa'),card('Pedidos pagos',nf.format(d.pagos),'Categorias 2, 3 e 4'),card('Faturamento',brl.format(d.faturamento.pago),'pedidos pagos na Jedu'),card('Conversão',pf.format(d.conversao),'pagos ÷ inscritos'),card('Base sem problema',pf1.format(d.sem_problema_pct),'pronta para disparo')];
   if(d.tem_data_ou_utm)cards.splice(3,0,card('Inscritos hoje',nf.format(d.inscritos_hoje),'fuso de São Paulo'));
   $('cards').replaceChildren(...cards);
   AC.funil($('g-funil'),[{label:'Inscritos',value:d.inscritos},{label:'Pedidos pagos',value:d.pagos},{label:'Pedidos processando (ainda não pagos)',value:d.processando,soft:true}],'Funil de inscritos a pedidos pagos');
   AC.donut($('g-donut'),d.sem_problema_pct,pf1.format(d.sem_problema_pct),'sem problema','Parcela da base sem problema de dado');
   AC.hbar($('g-qualidade'),d.qualidade,'item','qtd','Cadastros por tipo de problema','var(--ac-blue)');
   AC.vendas($('g-vendas'),d.jedu.vendas,'Pedidos pagos e processando por produto');
+  AC.hbar($('g-fat'),d.jedu.vendas.filter((r)=>r.fat_pago>0).map((r)=>({produto:r.produto.replace(/^Order bump — /,'Bump: ').replace(/ — .*/,''),valor:r.fat_pago})).sort((x,y)=>y.valor-x.valor),'produto','valor','Faturamento pago por produto',undefined,brl);
   AC.tiles($('g-tiles'),d.estados,'Inscritos por estado');
   AC.hbar($('g-top'),d.estados.filter((r)=>r.uf!=='Sem DDD válido').slice(0,8),'uf','inscritos','Oito estados com mais inscritos','var(--ac-blue)');
   $('captacao').hidden=!d.tem_data_ou_utm;$('sem-utm').hidden=d.tem_data_ou_utm;
