@@ -10,9 +10,7 @@
 <body>
 <main class="ac">
   <header>
-    <h1>Aulão de Coleta · Dez/26</h1>
-    <p class="ac-lead" id="resumo">Carregando…</p>
-    <p class="ac-sub" id="sub"></p>
+    <div class="ac-head"><img class="ac-logo" src="logo-cursau.png" alt="Cursau Educação"><h1>Aulão de Coleta · Dez/26</h1></div>
     <p id="erro" role="alert"></p>
   </header>
 
@@ -56,22 +54,20 @@ function card(k,v,n){const c=document.createElement('div');c.className='ac-card 
   [['span','ac-k',k],['b','ac-v',v],['span','ac-n',n]].forEach(([t,cl,x])=>{const e=document.createElement(t);e.className=cl;e.textContent=x;c.appendChild(e);});return c;}
 function render(d){
   $('erro').textContent='';
-  $('resumo').textContent=nf.format(d.inscritos)+' inscritos, '+nf.format(d.pagos)+' pedidos pagos, conversão de '+pf.format(d.conversao)+'.';
-  $('sub').textContent='Evento em 11/12 às 19h · captação de 26/11 a 10/12 · Jedu lida em '+d.jedu.lido_em;
   const cards=[card('Inscritos',nf.format(d.inscritos),'na lista completa'),card('Pedidos pagos',nf.format(d.pagos),'Categorias 2, 3 e 4'),card('Conversão',pf.format(d.conversao),'pagos ÷ inscritos'),card('Base sem problema',pf1.format(d.sem_problema_pct),'pronta para disparo')];
   if(d.tem_data_ou_utm)cards.splice(3,0,card('Inscritos hoje',nf.format(d.inscritos_hoje),'fuso de São Paulo'));
   $('cards').replaceChildren(...cards);
   AC.funil($('g-funil'),[{label:'Inscritos',value:d.inscritos},{label:'Pedidos pagos',value:d.pagos},{label:'Pedidos processando (ainda não pagos)',value:d.processando,soft:true}],'Funil de inscritos a pedidos pagos');
   AC.donut($('g-donut'),d.sem_problema_pct,pf1.format(d.sem_problema_pct),'sem problema','Parcela da base sem problema de dado');
-  AC.hbar($('g-qualidade'),d.qualidade,'item','qtd','Cadastros por tipo de problema');
+  AC.hbar($('g-qualidade'),d.qualidade,'item','qtd','Cadastros por tipo de problema','var(--ac-blue)');
   AC.vendas($('g-vendas'),d.jedu.vendas,'Pedidos pagos e processando por produto');
   AC.tiles($('g-tiles'),d.estados,'Inscritos por estado');
-  AC.hbar($('g-top'),d.estados.filter((r)=>r.uf!=='Sem DDD válido').slice(0,8),'uf','inscritos','Oito estados com mais inscritos');
+  AC.hbar($('g-top'),d.estados.filter((r)=>r.uf!=='Sem DDD válido').slice(0,8),'uf','inscritos','Oito estados com mais inscritos','var(--ac-blue)');
   $('captacao').hidden=!d.tem_data_ou_utm;$('sem-utm').hidden=d.tem_data_ou_utm;
   if(d.tem_data_ou_utm){
-    AC.hbar($('g-dia'),d.por_dia.map((r)=>({dia:r.dia.split('-').reverse().slice(0,2).join('/'),inscritos:r.inscritos})),'dia','inscritos','Inscritos por dia');
-    AC.hbar($('g-canais'),d.canais,'nome','inscritos','Inscritos por canal');
-    AC.hbar($('g-campanhas'),d.campanhas,'nome','inscritos','Inscritos por campanha');
+    AC.hbar($('g-dia'),d.por_dia.map((r)=>({dia:r.dia.split('-').reverse().slice(0,2).join('/'),inscritos:r.inscritos})),'dia','inscritos','Inscritos por dia','var(--ac-blue)');
+    AC.hbar($('g-canais'),d.canais,'nome','inscritos','Inscritos por canal','var(--ac-blue)');
+    AC.hbar($('g-campanhas'),d.campanhas,'nome','inscritos','Inscritos por campanha','var(--ac-blue)');
   }
   $('rodape').textContent='Planilha lida em '+new Date(d.gerado_em).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'})+'. Atualiza a cada 5 minutos.';
 }

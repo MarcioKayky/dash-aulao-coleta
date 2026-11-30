@@ -4,6 +4,7 @@
   var pf2 = new Intl.NumberFormat('pt-BR', { style: 'percent', minimumFractionDigits: 2, maximumFractionDigits: 2 });
   var ACC = 'var(--ac-accent)';
   var SOFT = 'var(--ac-soft)';
+  var BLUE = 'var(--ac-blue)';
 
   function se(tag, attrs, text) {
     var e = document.createElementNS(NS, tag);
@@ -44,7 +45,7 @@
   function empty(box, msg) { box.replaceChildren(h('p', { class: 'ac-note' }, msg || 'Sem dados.')); }
 
   // Barras horizontais: rows [{lab, val}]
-  function hbar(box, rows, lab, val, aria) {
+  function hbar(box, rows, lab, val, aria, color) {
     box.replaceChildren();
     if (!rows.length) return empty(box);
     var w = width(box), rh = 28;
@@ -60,7 +61,7 @@
       var bg = se('rect', { x: lw, y: 5, height: rh - 10, rx: 4, width: span });
       bg.style.fill = 'var(--color-border-line)'; bg.style.opacity = '0.45';
       var b = se('rect', { x: lw, y: 5, height: rh - 10, rx: 4, width: bw });
-      b.style.fill = ACC;
+      b.style.fill = color || ACC;
       g.append(bg, txt(lw - 8, rh / 2 + 4, name.length > max ? name.slice(0, max - 1) + '…' : name, { anchor: 'end', fill: 'var(--cds-text-secondary)' }), b,
         txt(lw + bw + 6, rh / 2 + 4, nf.format(r[val]), { weight: 500 }));
       svg.appendChild(g);
@@ -86,7 +87,7 @@
       var x = POS[uf][0] * (cell + gap), y = POS[uf][1] * (cell + gap);
       var g = se('g', { transform: 'translate(' + x + ',' + y + ')' });
       var r = se('rect', { width: cell, height: cell, rx: 6 });
-      r.style.fill = v ? ACC : 'var(--color-border-line)';
+      r.style.fill = v ? BLUE : 'var(--color-border-line)';
       r.style.fillOpacity = v ? String(0.14 + 0.86 * t) : '0.35';
       var light = t > 0.72;
       g.append(r, txt(cell / 2, cell / 2 - 2, uf, { anchor: 'middle', weight: 600, fill: light ? '#fff' : 'var(--color-fg)' }),
@@ -123,7 +124,7 @@
       var g = se('g', { transform: 'translate(0,' + (i * rh) + ')' });
       var bw = Math.max(5, span * s.value / mx);
       var b = se('rect', { x: 0, y: 22, width: bw, height: 24, rx: 6 });
-      b.style.fill = s.soft ? SOFT : ACC;
+      b.style.fill = s.soft ? SOFT : (i === 0 ? BLUE : ACC);
       var pctTxt = i && !s.soft ? ' · ' + pf2.format(s.value / mx) : '';
       var inside = bw > span - 90, lbl = nf.format(s.value) + pctTxt;
       g.append(txt(0, 14, s.label, { fill: 'var(--cds-text-secondary)' }), b,

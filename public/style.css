@@ -1,4 +1,4 @@
-.ac{max-width:1040px;margin:0 auto;font-family:var(--font-anthropic-sans,system-ui,sans-serif);color:var(--color-fg);--ac-accent:#c15f3c;--ac-soft:rgba(193,95,60,.3)}
+.ac{max-width:1040px;margin:0 auto;font-family:var(--font-anthropic-sans,system-ui,sans-serif);color:var(--color-fg);--ac-accent:#10bf4f;--ac-blue:#0583f2;--ac-soft:rgba(16,191,79,.3)}
 .ac h1{font-family:var(--font-anthropic-serif,Georgia,serif);font-weight:400;font-size:30px;margin:0 0 6px}
 .ac h2{font-size:14px;font-weight:600;margin:0 0 12px}
 .ac-lead{font-size:17px;margin:0 0 2px}
@@ -22,3 +22,6 @@
 .ac-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .ac details{margin-top:16px;font-size:13px;color:var(--color-fg-muted)}
 .ac details p{margin:6px 0}
+.ac-head{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.ac-logo{height:88px;width:auto;background:#fff;border-radius:12px;padding:6px 10px;box-sizing:content-box;display:block}
+.ac-kpi:first-child{border-top-color:var(--ac-blue)}
