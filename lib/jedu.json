@@ -1,15 +1,15 @@
 {
- "lido_em": "30/11/2026, ~15h (horário de Brasília)",
+ "lido_em": "01/12/2026, ~10h40 (horário de Brasília)",
  "fonte": "Jedu admin, polo Cursau Backoffice, Gestão de vendas (valor de cada pedido). Editar à mão ao reler a Jedu; só status Pago entra na conversão e no faturamento.",
  "vendas": [
   {
    "produto": "Categoria 2 — Apenas certificado (8h)",
    "tipo": "Categoria",
-   "pagos": 24,
-   "processando": 10,
+   "pagos": 30,
+   "processando": 8,
    "cancelados": 1,
-   "fat_pago": 597.6,
-   "fat_processando": 298.7
+   "fat_pago": 747.0,
+   "fat_processando": 248.9
   },
   {
    "produto": "Categoria 3 — Certificado + 1 minicurso",
@@ -23,10 +23,10 @@
   {
    "produto": "Categoria 4 — Certificado + 2 minicursos + gravação 1 ano",
    "tipo": "Categoria",
-   "pagos": 13,
+   "pagos": 14,
    "processando": 1,
    "cancelados": null,
-   "fat_pago": 708.4,
+   "fat_pago": 758.3,
    "fat_processando": 49.9
   },
   {
