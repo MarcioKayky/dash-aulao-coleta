@@ -1,50 +1,50 @@
 {
- "lido_em": "01/12/2026, ~11h (horário de Brasília)",
+ "lido_em": "03/12/2026, ~19h50 (horário de Brasília)",
  "fonte": "Jedu admin, polo Cursau Backoffice, Gestão de vendas (valor de cada pedido). Editar à mão ao reler a Jedu; só status Pago entra na conversão e no faturamento.",
  "vendas": [
   {
    "produto": "Categoria 2 — Apenas certificado (8h)",
    "tipo": "Categoria",
-   "pagos": 30,
-   "processando": 8,
+   "pagos": 33,
+   "processando": 6,
    "cancelados": 1,
-   "fat_pago": 747.0,
-   "fat_processando": 248.9
+   "fat_pago": 876.6,
+   "fat_processando": 204.2
   },
   {
    "produto": "Categoria 3 — Certificado + 1 minicurso",
    "tipo": "Categoria",
-   "pagos": 3,
+   "pagos": 5,
    "processando": 0,
    "cancelados": 0,
-   "fat_pago": 119.7,
+   "fat_pago": 209.5,
    "fat_processando": 0
   },
   {
    "produto": "Categoria 4 — Certificado + 2 minicursos + gravação 1 ano",
    "tipo": "Categoria",
-   "pagos": 14,
-   "processando": 1,
+   "pagos": 18,
+   "processando": 0,
    "cancelados": null,
-   "fat_pago": 758.3,
-   "fat_processando": 49.9
+   "fat_pago": 982.9,
+   "fat_processando": 0
   },
   {
    "produto": "Order bump — Combo Idosos + RN",
    "tipo": "Order bump",
-   "pagos": 3,
+   "pagos": 4,
    "processando": null,
    "cancelados": null,
-   "fat_pago": 74.7,
+   "fat_pago": 104.6,
    "fat_processando": null
   },
   {
    "produto": "Order bump — Combo de Minicursos",
    "tipo": "Order bump",
-   "pagos": 1,
+   "pagos": 3,
    "processando": null,
    "cancelados": null,
-   "fat_pago": 29.9,
+   "fat_pago": 104.7,
    "fat_processando": null
   },
   {
@@ -64,6 +64,15 @@
    "cancelados": null,
    "fat_pago": 9.9,
    "fat_processando": null
+  },
+  {
+   "produto": "Minicurso avulso — Rotina em Banco de Sangue",
+   "tipo": "Avulso",
+   "pagos": 0,
+   "processando": 1,
+   "cancelados": null,
+   "fat_pago": 0,
+   "fat_processando": 29.9
   }
  ]
 }
