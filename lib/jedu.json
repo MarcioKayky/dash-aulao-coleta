@@ -1,78 +1,78 @@
 {
- "lido_em": "03/12/2026, ~19h50 (horário de Brasília)",
+ "lido_em": "10/12/2026, ~14h40 (horário de Brasília)",
  "fonte": "Jedu admin, polo Cursau Backoffice, Gestão de vendas (valor de cada pedido). Editar à mão ao reler a Jedu; só status Pago entra na conversão e no faturamento.",
  "vendas": [
   {
    "produto": "Categoria 2 — Apenas certificado (8h)",
    "tipo": "Categoria",
-   "pagos": 33,
-   "processando": 6,
+   "pagos": 91,
+   "processando": 8,
    "cancelados": 1,
-   "fat_pago": 876.6,
-   "fat_processando": 204.2
+   "fat_pago": 2785.0,
+   "fat_processando": 378.8
   },
   {
    "produto": "Categoria 3 — Certificado + 1 minicurso",
    "tipo": "Categoria",
-   "pagos": 5,
+   "pagos": 9,
    "processando": 0,
    "cancelados": 0,
-   "fat_pago": 209.5,
+   "fat_pago": 384.1,
    "fat_processando": 0
   },
   {
    "produto": "Categoria 4 — Certificado + 2 minicursos + gravação 1 ano",
    "tipo": "Categoria",
-   "pagos": 18,
+   "pagos": 31,
    "processando": 0,
    "cancelados": null,
-   "fat_pago": 982.9,
+   "fat_pago": 1716.5,
    "fat_processando": 0
   },
   {
    "produto": "Order bump — Combo Idosos + RN",
    "tipo": "Order bump",
-   "pagos": 4,
-   "processando": null,
+   "pagos": 8,
+   "processando": 3,
    "cancelados": null,
-   "fat_pago": 104.6,
-   "fat_processando": null
+   "fat_pago": 224.2,
+   "fat_processando": 89.7
   },
   {
    "produto": "Order bump — Combo de Minicursos",
    "tipo": "Order bump",
-   "pagos": 3,
+   "pagos": 8,
    "processando": null,
    "cancelados": null,
-   "fat_pago": 104.7,
+   "fat_pago": 274.2,
    "fat_processando": null
   },
   {
    "produto": "Order bump — Combo Completo",
    "tipo": "Order bump",
    "pagos": 1,
-   "processando": null,
+   "processando": 1,
    "cancelados": null,
    "fat_pago": 49.9,
-   "fat_processando": null
+   "fat_processando": 134.6
   },
   {
    "produto": "Order bump — Acesso à gravação",
    "tipo": "Order bump",
-   "pagos": 1,
+   "pagos": 4,
    "processando": null,
    "cancelados": null,
-   "fat_pago": 9.9,
+   "fat_pago": 54.6,
    "fat_processando": null
   },
   {
    "produto": "Minicurso avulso — Rotina em Banco de Sangue",
    "tipo": "Avulso",
    "pagos": 0,
-   "processando": 1,
+   "processando": 0,
    "cancelados": null,
    "fat_pago": 0,
-   "fat_processando": 29.9
+   "fat_processando": 0
   }
  ]
 }
