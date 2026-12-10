@@ -56,7 +56,7 @@ const brl=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
 const pf1=new Intl.NumberFormat('pt-BR',{style:'percent',minimumFractionDigits:1,maximumFractionDigits:1});
 const $=(id)=>document.getElementById(id);
 function card(k,v,n){const c=document.createElement('div');c.className='ac-card ac-kpi';
-  [['span','ac-k',k],['b','ac-v',v],['span','ac-n',n]].forEach(([t,cl,x])=>{const e=document.createElement(t);e.className=cl;e.textContent=x;c.appendChild(e);});return c;}
+  [['span','ac-k',k],['b','ac-v',v],['span','ac-n',n]].forEach(([t,cl,x])=>{const e=document.createElement(t);e.className=cl+(cl==='ac-v'&&String(x).length>8?' long':'');e.textContent=x;c.appendChild(e);});return c;}
 function render(d){
   $('erro').textContent='';
   const cards=[card('Inscritos',nf.format(d.inscritos),'na lista completa'),card('Pedidos pagos',nf.format(d.pagos),'Categorias 2, 3 e 4'),card('Faturamento',brl.format(d.faturamento.pago),'pedidos pagos na Jedu'),card('Conversão',pf.format(d.conversao),'pagos ÷ inscritos'),card('Base sem problema',pf1.format(d.sem_problema_pct),'pronta para disparo')];
